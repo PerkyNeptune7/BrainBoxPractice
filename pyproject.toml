@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "brainboxprep"
+version = "0.1.0"
+description = "Internship practice"
+authors = ["Billy Aggarwal"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+fastapi = "<0.136.0"
+uvicorn = "<0.40.0"
+pydantic = "<2.0.0"
+
+
+[tool.poetry.group.dev.dependencies]
+black = "<24.0.0"
+isort = "<6.0.0"
+mypy = "<1.10.0"
+pytest = "<8.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

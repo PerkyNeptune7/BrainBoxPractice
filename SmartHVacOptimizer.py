@@ -18,12 +18,13 @@ async def check_occupancy(wing_id: int):
 async def optimize_wing(wing_id:int, request:CoolingRequest):
     
     result = await check_occupancy(wing_id)
-    # if result == 0:
-    #     raise HTTPException(status_code=400, detail="Optimization skipped: No occupancy")
+    if result == 0:
+        raise HTTPException(status_code=400, detail="Optimization skipped: No occupancy")
 
-    return {
-        "wing_id":wing_id,
-        "status": "Optimizing",
-        "mode": request.mode
-    }
+    if request.target_temp > 18.0 and result != 0:
+        return {
+            "wing_id":wing_id,
+            "status": "Optimizing",
+            "mode": request.mode
+        }
 
